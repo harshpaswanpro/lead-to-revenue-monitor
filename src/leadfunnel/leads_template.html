@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Every lead is a dot</title>
+<meta name="description" content="Real marketing leads, one dot each. Regroup them, try to set off the conversion alarm and pop the seller that distorts the averages.">
+<style>
+:root{--bg:#e8f0ef;--card:#fff;--ink:#10302f;--soft:#4b6866;--line:#c2d1cf;--lost:#a9bbb8;--won:#1b6ec2;--sold:#e4561b;
+  --head:"Franklin Gothic Demi","Franklin Gothic Medium","Libre Franklin","Helvetica Neue",Arial,sans-serif;
+  --body:"Segoe UI Variable Text","Segoe UI","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body)}
+main{max-width:1180px;margin:0 auto;padding:44px 28px 60px}
+h1,h2{font-family:var(--head);font-weight:500;margin:0;text-wrap:balance;letter-spacing:-.012em}
+h1{font-size:clamp(38px,6.4vw,76px);line-height:1}
+h2{font-size:clamp(27px,3.4vw,40px);line-height:1.1}
+p{margin:0;max-width:64ch}
+.lead{margin-top:14px;font-size:18px;color:var(--soft)}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--won);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;margin-top:30px}
+.views{display:flex;flex-wrap:wrap;gap:6px}
+.views button,.plain{background:none;border:1.5px solid var(--ink);border-radius:6px;padding:7px 14px}
+.views button:hover,.plain:hover{background:rgba(16,48,47,.08)}
+.views button[aria-pressed=true]{background:var(--ink);color:#fff}
+.key{display:flex;gap:18px;font-size:14.5px}
+.key span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--c);margin-right:7px;vertical-align:-1px}
+.read{font-family:var(--head);font-size:clamp(21px,2.5vw,29px);line-height:1.28;margin-top:22px;min-height:2.56em;max-width:none;text-wrap:pretty}
+.read b{font-weight:500;font-variant-numeric:tabular-nums}
+.blue{color:var(--won)}.orange{color:#c2410c}
+#field{position:relative;height:600px;margin-top:10px}
+canvas{display:block;width:100%;height:100%}
+.group{position:absolute;left:0;background:none;border:0;padding:0;font-size:14.5px;line-height:20px;white-space:nowrap;text-align:left}
+.group:hover,.group[aria-pressed=true]{text-decoration:underline;text-underline-offset:3px}
+.group b{font-weight:650}
+.group span{color:var(--soft);margin-left:8px;font-variant-numeric:tabular-nums}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;border-radius:6px;padding:7px 11px;font-size:13.5px;line-height:1.4;opacity:0;z-index:2;max-width:230px}
+section{margin-top:84px}
+section>p{margin-top:10px;color:var(--soft)}
+#alarm{background:var(--card);border-radius:12px;padding:22px 24px 24px;margin-top:22px}
+#chart{display:block;width:100%;height:330px;overflow:visible}
+#chart text{font:13px var(--body);fill:var(--soft)}
+#chart circle{cursor:ns-resize;touch-action:none}
+.verdict{display:flex;gap:12px;align-items:flex-start;font-family:var(--head);font-size:clamp(20px,2.2vw,26px);line-height:1.25;min-height:2.5em;text-wrap:pretty;max-width:none}
+.lamp{flex:none;width:22px;height:22px;border-radius:50%;margin-top:.12em;background:var(--lost)}
+.lamp.low,.lamp.high{background:var(--sold);animation:ring .5s 2}
+@keyframes ring{50%{box-shadow:0 0 0 12px rgba(228,86,27,.22)}}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:16px}
+.tools label{display:flex;align-items:center;gap:10px}
+.tools select{background:#fff;border:1.5px solid var(--line);border-radius:6px;padding:6px 10px}
+.tools .grow{flex:1 1 280px}
+.tools input{flex:1;min-width:90px;accent-color:var(--won)}
+.tools output{min-width:2ch;text-align:right;font-variant-numeric:tabular-nums}
+#money{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center;margin-top:20px}
+#pool{position:relative;height:480px}
+#pool canvas{cursor:default}
+#pool canvas.hot{cursor:pointer}
+#rank{position:relative;list-style:none;margin:20px 0 22px;padding:0}
+#rank li{position:absolute;left:0;right:0;height:38px;display:grid;grid-template-columns:128px 1fr 44px;gap:10px;align-items:center;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+#rank i{height:16px;border-radius:0 4px 4px 0;background:var(--won);transform-origin:left;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+#rank li.big i{background:var(--sold)}
+#rank output{text-align:right;font-variant-numeric:tabular-nums}
+footer{margin-top:84px;border-top:1.5px solid var(--line);padding-top:20px;color:var(--soft);font-size:14.5px}
+footer p+p{margin-top:8px}
+footer a{color:inherit}
+@media (max-width:760px){
+  main{padding:28px 18px 44px}
+  #field{height:640px}
+  section{margin-top:64px}
+  #alarm{padding:18px 14px;margin-inline:-6px}
+  #chart{height:270px}
+  #money{grid-template-columns:minmax(0,1fr);gap:18px}
+  #pool{height:350px}
+  .read{min-height:3.9em}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Every lead is a dot</h1>
+  <p class="lead">Real leads from Olist, a Brazilian marketplace, January to May 2018. Regroup them, then pick a group.</p>
+  <div class="bar">
+    <div class="views" id="views" role="group" aria-label="Arrange the dots">
+      <button type="button" data-v="all">All together</button>
+      <button type="button" data-v="source">By source</button>
+      <button type="button" data-v="month">By month</button>
+      <button type="button" data-v="speed">By time to win</button>
+    </div>
+    <div class="key"><span style="--c:var(--lost)">Not won</span><span style="--c:var(--won)">Won</span><span style="--c:var(--sold)">Won and sold something</span></div>
+  </div>
+  <p class="read" id="read" aria-live="polite"></p>
+  <div id="field"><canvas id="dots" role="img" aria-label="One dot for each lead, coloured by result. The totals are in the text above."></canvas><div class="tip" id="tip"></div></div>
+
+  <section>
+    <h2>Try to set off the alarm</h2>
+    <p>Each point is a week. Drag it up or down to change how many of its leads were won. The alarm sounds when a week leaves the shaded range.</p>
+    <div id="alarm">
+      <p class="verdict" aria-live="polite"><span class="lamp" id="lamp"></span><span id="verdict"></span></p>
+      <svg id="chart" role="img" aria-label="Share of leads won for each week, with the range that counts as normal"></svg>
+      <div class="tools">
+        <label>Week <select id="week"></select></label>
+        <label class="grow">Deals won <input type="range" id="won" min="0"><output id="wonout"></output></label>
+        <button class="plain" id="undo" type="button">Back to the real numbers</button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>One seller bends the average</h2>
+    <p>Each bubble is a seller, sized by revenue. Pop the biggest one and watch what a lead from each source is worth.</p>
+    <div id="money">
+      <div id="pool"><canvas id="bubbles" role="img" aria-label="One bubble for each seller, sized by revenue"></canvas><div class="tip" id="tip2"></div></div>
+      <div>
+        <p class="read" id="worth" aria-live="polite" style="margin-top:0"></p>
+        <ol id="rank"></ol>
+        <button class="plain" id="pop" type="button"></button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p id="fine"></p>
+    <p>Data by <a href="https://www.kaggle.com/datasets/olistbr/marketing-funnel-olist">Olist</a>, CC BY-NC-SA 4.0. Names were removed by Olist.</p>
+  </footer>
+</main>
+<script>
+const D = /*DATA*/null;
+const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+const num = n => Math.round(n).toLocaleString('en-US'), pct = v => (100 * v).toFixed(1) + '%';
+const nice = s => (s = s.replace(/_/g, ' '), s[0].toUpperCase() + s.slice(1));
+const day = n => new Date(Date.parse(D.first + 'T00:00Z') + n * 864e5);
+const show = (d, o) => d.toLocaleDateString('en-GB', {timeZone: 'UTC', ...o});
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const COLOR = [css('--lost'), css('--won'), css('--sold')];
+const ease = q => q < .5 ? 4 * q ** 3 : 1 - (-2 * q + 2) ** 3 / 2;
+function fit(cv) { const b = cv.parentElement.getBoundingClientRect(), r = Math.min(2, devicePixelRatio || 1), c = cv.getContext('2d'); cv.width = b.width * r; cv.height = b.height * r; c.setTransform(r, 0, 0, r, 0, 0); return [c, b.width, b.height]; }
+
+/* ---------- the dots ---------- */
+const L = D.leads.map(a => { const d = day(a[0]); return {d, s: a[1], days: a[2], rev: Math.max(0, a[3]), r: a[3] >= 0 ? 2 : a[2] >= 0 ? 1 : 0, m: d.getUTCMonth(), x: 0, y: 0, a: 1, lag: Math.random() * .35}; });
+const months = [...new Set(L.map(l => l.m))].sort((a, b) => a - b), steps = [7, 14, 30, 60, D.window];
+const VIEWS = {
+  all: null,
+  source: D.sources.map((s, i) => ({name: nice(s), has: l => l.s === i})),
+  month: months.map(m => ({name: show(new Date(Date.UTC(2018, m, 1)), {month: 'long'}), has: l => l.m === m})),
+  speed: steps.map((t, i) => ({name: i ? `${steps[i - 1] + 1} to ${t} days` : `Within ${t} days`, has: l => l.days >= 0 && l.days <= t && (!i || l.days > steps[i - 1])})),
+};
+let view = 'all', pick = null, dot = 2, dotFrom = 2, dotTo = 2, g, w, h, t0 = 0, moving = false, near = null;
+function place() {
+  const groups = VIEWS[view], box = $('field'); box.style.height = groups ? '' : Math.min(600, box.clientWidth) + 'px'; [g, w, h] = fit($('dots')); [...document.querySelectorAll('.group')].forEach(e => e.remove());
+  const put = (l, x, y, a) => { l.tx = x; l.ty = y; l.ta = a; };
+  if (!groups) {
+    /* Sunflower spiral: sales in the middle, then deals, then everyone else. */
+    const list = [...L].sort((a, b) => b.r - a.r || b.rev - a.rev), k = (Math.min(w, h) / 2 - 6) / Math.sqrt(list.length);
+    dotTo = k * .78; list.forEach((l, i) => { const r = k * Math.sqrt(i + .5), t = i * 2.399963; put(l, w / 2 + r * Math.cos(t), h / 2 + r * Math.sin(t), 1); });
+  } else {
+    const sets = groups.map(x => L.filter(x.has).sort((a, b) => b.r - a.r)), most = Math.max(...sets.map(s => s.length)), room = h / groups.length;
+    let rows = 1, cell = 0;
+    for (let r = 1; r < 60; r++) { const c = Math.min((room - 30) / r, (w - 4) / Math.ceil(most / r), 13); if (c > cell) { cell = c; rows = r; } }
+    dotTo = cell * .41; L.forEach(l => { l.ta = 0; l.tx = l.x; l.ty = l.y; });
+    sets.forEach((s, i) => {
+      const top = i * room + 24;
+      s.forEach((l, j) => put(l, 2 + cell * (Math.floor(j / rows) + .5), top + cell * (j % rows + .5), pick == null || pick === i ? 1 : .16));
+      const won = s.filter(l => l.r).length, b = el('button', null, 'group'); b.type = 'button'; b.style.top = i * room + 'px'; b.setAttribute('aria-pressed', pick === i);
+      b.append(el('b', groups[i].name), el('span', view === 'speed' ? `${num(s.length)} deals` : `${num(s.length)} leads, ${pct(won / s.length)} won`)); b.onclick = () => { pick = pick === i ? null : i; place(); say(); };
+      $('field').append(b);
+    });
+  }
+  L.forEach(l => { l.fx = l.x; l.fy = l.y; l.fa = l.a; }); dotFrom = dot; t0 = performance.now(); if (!moving) { moving = true; requestAnimationFrame(move); }
+}
+function move(t) {
+  const q = calm ? 1 : (t - t0) / 1500; let done = q >= 1;
+  for (const l of L) { const e = ease(Math.max(0, Math.min(1, (q - l.lag) / .65))); l.x = l.fx + (l.tx - l.fx) * e; l.y = l.fy + (l.ty - l.fy) * e; l.a = l.fa + (l.ta - l.fa) * e; }
+  dot = dotFrom + (dotTo - dotFrom) * ease(Math.min(1, q)); paint(); if (done) moving = false; else requestAnimationFrame(move);
+}
+function paint() {
+  g.clearRect(0, 0, w, h);
+  for (let r = 0; r < 3; r++) for (const faint of [true, false]) {
+    g.fillStyle = COLOR[r]; g.globalAlpha = faint ? .16 : 1; g.beginPath();
+    for (const l of L) if (l.r === r && l.a > .04 && (l.a < .6) === faint) { g.moveTo(l.x + dot, l.y); g.arc(l.x, l.y, dot, 0, 6.3); }
+    g.fill();
+  }
+  g.globalAlpha = 1;
+  if (near) { g.strokeStyle = css('--ink'); g.lineWidth = 2; g.beginPath(); g.arc(near.x, near.y, dot + 3, 0, 6.3); g.stroke(); }
+}
+function say() {
+  const grp = pick == null ? null : VIEWS[view][pick], s = grp ? L.filter(grp.has) : L, won = s.filter(l => l.r), sold = s.filter(l => l.r === 2), rev = sold.reduce((a, l) => a + l.rev, 0);
+  const b = (t, c) => el('b', t, c), box = $('read');
+  if (view === 'speed') {
+    const total = L.filter(l => l.r).length;
+    if (grp) box.replaceChildren(b(num(won.length) + ' deals', 'blue'), ` (${pct(won.length / total)} of all deals) were won ${pick ? 'after ' : ''}${grp.name.toLowerCase()}. `, b(num(sold.length), 'orange'), ' of them went on to sell something.');
+    else { const fast = L.filter(l => l.days >= 0 && l.days <= 14).length; box.replaceChildren(b(pct(fast / total)), ' of deals are won within two weeks. Only ', b(pct(L.filter(l => l.days > 30).length / total)), ' take longer than a month.'); }
+  } else box.replaceChildren(grp ? grp.name + ': ' : '', b(num(s.length)), ' leads became ', b(num(won.length) + ' deals', 'blue'), ` (${pct(won.length / s.length)}). `, b(num(sold.length), 'orange'), ` of those sold something, worth ${num(rev)} reais, or ${num(rev / s.length)} for every lead.`);
+}
+$('views').onclick = e => { const v = e.target.dataset.v; if (!v) return; view = v; pick = null; near = null; $('tip').style.opacity = 0; [...$('views').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); place(); say(); };
+$('dots').addEventListener('pointermove', e => {
+  if (moving) return; const b = $('dots').getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top; let best = null, bd = 100;
+  for (const l of L) { if (l.a < .1) continue; const d = (l.x - x) ** 2 + (l.y - y) ** 2; if (d < bd) { bd = d; best = l; } }
+  if (best === near) return; near = best; paint(); const tip = $('tip'); if (!near) return void (tip.style.opacity = 0);
+  tip.replaceChildren(el('b', nice(D.sources[near.s])), el('br'), `Arrived ${show(near.d, {day: 'numeric', month: 'long'})}. `, near.r ? `Won ${near.days === 0 ? 'the same day' : 'after ' + near.days + (near.days === 1 ? ' day' : ' days')}` : `Not won in ${D.window} days`, near.r === 2 ? `, then sold ${num(near.rev)} reais.` : '.');
+  tip.style.opacity = 1; tip.style.left = Math.min(near.x + 14, w - 236) + 'px'; tip.style.top = Math.min(near.y + 14, h - 80) + 'px';
+});
+$('dots').addEventListener('pointerleave', () => { near = null; $('tip').style.opacity = 0; if (!moving) paint(); });
+
+/* ---------- the alarm: the same test as weekly_alerts in analysis.py ---------- */
+const A = D.alerts, real = D.weeks.map(x => x[2]); let wins = [...real], at = real.length - 1;
+function score(won, leads, bw, bl) { const p = (bw + won) / (bl + leads), se = Math.sqrt(p * (1 - p) * (1 / leads + 1 / bl)); return se ? (won / leads - bw / bl) / se : 0; }
+function judge() {
+  const clean = [];
+  return D.weeks.map(([d, leads], i) => {
+    const won = wins[i], base = clean.slice(-A.baseline_weeks), bl = base.reduce((a, b) => a + b[0], 0), bw = base.reduce((a, b) => a + b[1], 0), o = {d, leads, won, rate: won / leads, status: 'none'};
+    if (leads < A.min_leads) o.status = 'few';
+    else if (base.length >= A.min_baseline_weeks) {
+      o.expected = bw / bl; o.z = score(won, leads, bw, bl); o.status = o.z < -A.z_limit ? 'low' : o.z > A.z_limit ? 'high' : 'normal';
+      let lo = 0, hi = leads; while (lo < leads && score(lo, leads, bw, bl) < -A.z_limit) lo++; while (hi > 0 && score(hi, leads, bw, bl) > A.z_limit) hi--; o.lo = lo; o.hi = hi;
+    }
+    if (o.status === 'normal' || o.status === 'none') clean.push([leads, won]);
+    return o;
+  });
+}
+const svg = $('chart'), NS = 'http://www.w3.org/2000/svg', TOP = .2;
+const mk = (n, a, t) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; svg.append(e); return e; };
+const weekName = d => show(new Date(d + 'T00:00Z'), {day: 'numeric', month: 'short'});
+let CW = 0, CH = 0; const X = i => 40 + (CW - 54) * i / (D.weeks.length - 1), Y = v => 12 + (CH - 44) * (1 - v / TOP);
+function alarm() {
+  const o = judge(); CW = svg.clientWidth; CH = svg.clientHeight; svg.replaceChildren();
+  for (const v of [0, .05, .1, .15, .2]) { mk('line', {x1: 40, x2: CW, y1: Y(v), y2: Y(v), stroke: '#dfe8e6'}); mk('text', {x: 32, y: Y(v) + 4, 'text-anchor': 'end'}, Math.round(v * 100) + '%'); }
+  const band = o.map((q, i) => ({...q, i})).filter(q => q.lo != null);
+  if (band.length) {
+    mk('path', {fill: '#1b6ec2', 'fill-opacity': .13, d: 'M' + band.map(q => X(q.i) + ' ' + Y(Math.min(TOP, q.hi / q.leads))).join('L') + 'L' + band.reverse().map(q => X(q.i) + ' ' + Y(q.lo / q.leads)).join('L') + 'Z'});
+    band.reverse(); mk('path', {fill: 'none', stroke: '#1b6ec2', 'stroke-width': 1.5, 'stroke-dasharray': '5 4', d: 'M' + band.map(q => X(q.i) + ' ' + Y(q.expected)).join('L')});
+  }
+  mk('path', {fill: 'none', stroke: '#10302f', 'stroke-width': 1.5, 'stroke-opacity': .45, d: 'M' + o.map((q, i) => X(i) + ' ' + Y(Math.min(TOP, q.rate))).join('L')});
+  const every = CW < 560 ? 5 : 3;
+  o.forEach((q, i) => {
+    if (i % every === 0) mk('text', {x: X(i), y: CH - 6, 'text-anchor': 'middle'}, weekName(q.d));
+    if (wins[i] !== real[i]) mk('circle', {cx: X(i), cy: Y(Math.min(TOP, real[i] / q.leads)), r: 5, fill: 'none', stroke: '#4b6866', 'stroke-dasharray': '2 2', style: 'pointer-events:none'});
+    const hot = q.status === 'low' || q.status === 'high';
+    if (i === at) mk('circle', {cx: X(i), cy: Y(Math.min(TOP, q.rate)), r: 13, fill: hot ? '#e4561b' : '#10302f', 'fill-opacity': .18, style: 'pointer-events:none'});
+    mk('circle', {cx: X(i), cy: Y(Math.min(TOP, q.rate)), r: 7, fill: hot ? '#e4561b' : '#10302f', stroke: '#fff', 'stroke-width': 2, style: 'pointer-events:none'});
+    mk('circle', {cx: X(i), cy: Y(Math.min(TOP, q.rate)), r: Math.max(9, Math.min(18, (CW - 54) / 44)), fill: 'transparent', 'data-i': i});
+  });
+  const q = o[at], name = 'Week of ' + weekName(q.d), lamp = $('lamp'); lamp.className = 'lamp ' + q.status;
+  const start = `${name}: ${q.won} of ${q.leads} leads won, ${pct(q.rate)}. `;
+  $('verdict').textContent = start + (q.lo == null ? 'Too early to judge, because there are not enough weeks to compare with.' : q.status === 'low' ? `Alarm! It should be near ${pct(q.expected)}. ${q.lo - q.won} more ${q.lo - q.won === 1 ? 'deal' : 'deals'} would silence it.` : q.status === 'high' ? `Alarm! That is unusually good against ${pct(q.expected)}. Worth finding out why.` : q.lo ? `Normal. The alarm needs ${q.lo - 1} or fewer.` : 'Normal. This week is too small to sound the alarm for a low result.');
+  $('week').value = at; $('won').max = Math.ceil(q.leads * TOP); $('won').value = q.won; $('wonout').textContent = q.won; $('undo').disabled = wins.every((v, i) => v === real[i]); return o;
+}
+D.weeks.forEach((x, i) => { const p = el('option', weekName(x[0])); p.value = i; $('week').append(p); });
+$('week').onchange = () => { at = +$('week').value; alarm(); }; $('won').oninput = () => { wins[at] = +$('won').value; alarm(); }; $('undo').onclick = () => { wins = [...real]; alarm(); };
+let hold = false;
+svg.addEventListener('pointerdown', e => { const i = e.target.dataset && e.target.dataset.i; if (i == null) return; at = +i; hold = true; svg.setPointerCapture(e.pointerId); e.preventDefault(); alarm(); });
+svg.addEventListener('pointermove', e => { if (!hold) return; const y = e.clientY - svg.getBoundingClientRect().top, v = Math.max(0, Math.min(TOP, TOP * (1 - (y - 12) / (CH - 44)))); const n = Math.round(v * D.weeks[at][1]); if (n !== wins[at]) { wins[at] = n; alarm(); } });
+for (const k of ['pointerup', 'pointercancel']) svg.addEventListener(k, () => { hold = false; });
+
+/* ---------- the bubbles ---------- */
+const S = L.filter(l => l.r === 2 && l.rev > 0).sort((a, b) => b.rev - a.rev).map(l => ({l, rev: l.rev})), big = S[0], all = S.reduce((a, b) => a + b.rev, 0);
+let popped = false, c2, w2, h2, shrink = 1, over = null;
+{ /* Biggest first, each at the closest free spot to the middle. */
+  const done = [];
+  for (const b of S) { b.r = Math.sqrt(b.rev); if (!done.length) { b.x = b.y = 0; done.push(b); continue; }
+    for (let k = 0; ; k++) { const t = k * .35, d = 1.1 * t; b.x = d * Math.cos(t); b.y = d * Math.sin(t); if (!done.some(o => (o.x - b.x) ** 2 + (o.y - b.y) ** 2 < (o.r + b.r + 2.5) ** 2)) break; } done.push(b); }
+}
+const span = Math.max(...S.map(b => Math.hypot(b.x, b.y) + b.r));
+const pos = b => { const k = (Math.min(w2, h2) / 2 - 3) / span; return [w2 / 2 + b.x * k, h2 / 2 + b.y * k, b.r * k * (b === big ? shrink : 1)]; };
+function pool() {
+  c2.clearRect(0, 0, w2, h2);
+  for (const b of S) { const [x, y, r] = pos(b); if (r < .3) continue; c2.fillStyle = b === big ? COLOR[2] : COLOR[1]; c2.globalAlpha = b === big || b === over ? 1 : .8; c2.beginPath(); c2.arc(x, y, r, 0, 6.3); c2.fill(); }
+  c2.globalAlpha = 1;
+  if (shrink > .75) { const [x, y] = pos(big); c2.fillStyle = '#fff'; c2.textAlign = 'center'; c2.font = '600 15px ' + css('--body'); c2.fillText(pct(big.rev / all) + ' of', x, y - 4); c2.fillText('all revenue', x, y + 15); }
+}
+const rows = D.valued.map(s => { const li = el('li'); li.append(el('span', nice(s)), el('i'), el('output')); $('rank').append(li); return {li, s: D.sources.indexOf(s)}; }); $('rank').style.height = rows.length * 38 + 'px';
+const n = D.sources.map((s, i) => L.filter(l => l.s === i).length), sum = D.sources.map((s, i) => L.filter(l => l.s === i).reduce((a, l) => a + l.rev, 0));
+function worth() {
+  const v = rows.map(r => ({...r, v: (sum[r.s] - (popped && r.s === big.l.s ? big.rev : 0)) / n[r.s]})), top = Math.max(...rows.map(r => sum[r.s] / n[r.s])), sorted = [...v].sort((a, b) => b.v - a.v);
+  sorted.forEach((r, i) => { r.li.style.transform = `translateY(${i * 38}px)`; r.li.className = r.s === big.l.s ? 'big' : ''; r.li.children[1].style.transform = `scaleX(${r.v / top})`; r.li.children[2].textContent = num(r.v); });
+  const mine = v.find(r => r.s === big.l.s), name = nice(D.sources[big.l.s]), place = sorted.indexOf(mine) + 1;
+  $('worth').textContent = popped ? `Without that one seller, a lead from “${name}” is worth ${num(mine.v)} reais and drops to place ${place}.` : `“${name}” looks like the best source, at ${num(mine.v)} reais a lead. ${nice(D.sources[sorted[1].s])} is next, at ${num(sorted[1].v)}.`;
+  $('pop').textContent = popped ? 'Bring the seller back' : 'Pop the biggest seller';
+}
+function burst() {
+  popped = !popped; worth(); const from = shrink, to = popped ? 0 : 1, s0 = performance.now(); $('tip2').style.opacity = 0;
+  const run = t => { const q = calm ? 1 : Math.min(1, (t - s0) / 450); shrink = popped ? from * (q < .3 ? 1 + q * .4 : 1.12 * (1 - (q - .3) / .7)) : from + (to - from) * ease(q); if (q === 1) shrink = to; pool(); if (q < 1) requestAnimationFrame(run); }; requestAnimationFrame(run);
+}
+$('pop').onclick = burst;
+const hit = e => { const q = $('bubbles').getBoundingClientRect(), x = e.clientX - q.left, y = e.clientY - q.top; return S.find(b => { const [a, c, r] = pos(b); return Math.hypot(a - x, c - y) < Math.max(r, b === big ? 0 : 3); }); };
+$('bubbles').onclick = e => { if (hit(e) === big) burst(); };
+$('bubbles').addEventListener('pointermove', e => { const b = hit(e) || null; if (b === over) return; over = b; $('bubbles').classList.toggle('hot', b === big); pool(); const tip = $('tip2'); if (!b) return void (tip.style.opacity = 0); const [x, y] = pos(b); tip.textContent = `${num(b.rev)} reais, from ${nice(D.sources[b.l.s]).toLowerCase()}${b.l.s === D.sources.indexOf('unknown') ? ' source' : ''}`; tip.style.opacity = 1; tip.style.left = Math.min(x + 12, w2 - 220) + 'px'; tip.style.top = y + 12 + 'px'; });
+$('bubbles').addEventListener('pointerleave', () => { over = null; $('tip2').style.opacity = 0; pool(); });
+
+$('fine').textContent = `A lead counts as won if it became a deal within ${D.window} days, or ${D.alertDays} days in the alarm chart. Revenue is item price only, up to August 2018, so early deals had more time to earn. The alarm compares each week with up to ${A.baseline_weeks} normal weeks before it. Differences between sources are patterns, not proof of cause.`;
+$('views').children[0].setAttribute('aria-pressed', true); [...$('views').children].slice(1).forEach(b => b.setAttribute('aria-pressed', false));
+let first = true, lastW = 0;
+new ResizeObserver(() => {
+  const b = $('field').clientWidth; if (b === lastW) return; lastW = b;
+  if (first) { first = false; [g, w, h] = fit($('dots')); L.forEach(l => { l.x = Math.random() * w; l.y = Math.random() * h; }); } place();
+  [c2, w2, h2] = fit($('bubbles')); pool(); alarm();
+}).observe($('field'));
+say(); worth();
+</script>
+</body>
+</html>
