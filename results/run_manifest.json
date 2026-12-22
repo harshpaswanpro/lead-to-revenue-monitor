@@ -1,0 +1,95 @@
+{
+  "version": "1.0.0",
+  "run_at": "2026-12-22T08:04:30+00:00",
+  "inputs": {
+    "leads": {
+      "file": "olist_marketing_qualified_leads_dataset.csv",
+      "sha256": "5537753b7549ce4068e52e2402c29f2773c5375fc0575520ae8f3f301f666573"
+    },
+    "deals": {
+      "file": "olist_closed_deals_dataset.csv",
+      "sha256": "1433f402d8fff00ca167579de641d9525f6e846368958c166f699ef1b0c31f3d"
+    },
+    "orders": {
+      "file": "seller_orders.csv",
+      "sha256": "aeaa0db776e02ce36e4683350ba3a8a9ea1826b6b4e9f163642dee0a5e7b9242"
+    }
+  },
+  "windows": {
+    "first_lead_date": "2018-01-01",
+    "last_lead_date": "2018-05-31",
+    "last_order_date": "2018-08-31",
+    "alert_days": "30",
+    "report_days": "90",
+    "revenue_days": "90"
+  },
+  "checks": [
+    {
+      "name": "tables_not_empty",
+      "status": "pass",
+      "count": 0,
+      "detail": "0 empty tables"
+    },
+    {
+      "name": "unique_lead_id",
+      "status": "pass",
+      "count": 0,
+      "detail": "0 duplicate lead ids"
+    },
+    {
+      "name": "one_deal_per_lead",
+      "status": "pass",
+      "count": 0,
+      "detail": "0 leads with more than one deal"
+    },
+    {
+      "name": "deal_has_a_lead",
+      "status": "pass",
+      "count": 0,
+      "detail": "0 deals without a matching lead"
+    },
+    {
+      "name": "dates_present",
+      "status": "pass",
+      "count": 0,
+      "detail": "0 missing dates"
+    },
+    {
+      "name": "no_negative_revenue",
+      "status": "pass",
+      "count": 0,
+      "detail": "0 orders below zero"
+    },
+    {
+      "name": "deal_after_first_contact",
+      "status": "warn",
+      "count": 1,
+      "detail": "1 deal(s) dated before the lead, moved to quarantine.csv"
+    },
+    {
+      "name": "source_filled_in",
+      "status": "pass",
+      "count": 60,
+      "detail": "60 of 8,000 leads have a blank source (0.8%, limit 2%)"
+    },
+    {
+      "name": "source_known",
+      "status": "warn",
+      "count": 1159,
+      "detail": "1,159 of 8,000 leads cannot be traced to a source (14.5%, limit 10%)"
+    },
+    {
+      "name": "segment_filled_in",
+      "status": "pass",
+      "count": 1,
+      "detail": "1 of 842 deals have no segment (0.1%, limit 2%)"
+    },
+    {
+      "name": "declared_revenue_filled_in",
+      "status": "warn",
+      "count": 797,
+      "detail": "797 of 842 deals declare zero monthly revenue (94.7%, limit 50%)"
+    }
+  ],
+  "weeks_flagged": 2
+}
