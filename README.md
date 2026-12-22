@@ -6,9 +6,11 @@ when conversion drops, and shows which sources caused the change.
 **Real data:** 8,000 anonymised leads and 842 deals from [Olist](https://www.kaggle.com/datasets/olistbr/marketing-funnel-olist),
 a Brazilian online marketplace.
 
-![The interactive page: dots regroup, the alarm goes off, the biggest seller is popped](assets/dots.gif)
+### [▶ Try it live](https://harshpaswanpro.github.io/lead-to-revenue-monitor/)
 
-**Try it:** download the project and open [`docs/index.html`](docs/index.html). It needs no installation or internet.
+[![The interactive page: dots regroup, the alarm goes off, the biggest seller is popped](assets/dots.gif)](https://harshpaswanpro.github.io/lead-to-revenue-monitor/)
+
+The page is one file, [`docs/index.html`](docs/index.html), so it also works offline.
 
 - **Every lead is a dot.** Regroup them by source, month or time to win, and point at one to read its story.
 - **Try to set off the alarm.** Drag any week up or down. The page runs the same test as the Python code.
