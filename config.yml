@@ -1,0 +1,29 @@
+# Every business rule lives here, so a change never needs a code edit.
+paths:
+  leads: data/olist_marketing_qualified_leads_dataset.csv
+  deals: data/olist_closed_deals_dataset.csv
+  orders: data/seller_orders.csv
+  output: results
+  site: docs/index.html
+
+windows:
+  # Deals were only recorded from December 2017, so earlier leads look worse than they were.
+  first_lead_date: 2018-01-01
+  last_lead_date: 2018-05-31
+  # Orders almost stop after this date because the extract ends, not because sales stopped.
+  last_order_date: 2018-08-31
+  alert_days: 30        # a lead counts as won for alerts if it closes within 30 days
+  report_days: 90       # and within 90 days for the main conversion rate
+  revenue_days: 90      # revenue counted in the first 90 days after the win
+
+alerts:
+  baseline_weeks: 8     # compare each week with the 8 weeks before it
+  min_baseline_weeks: 4
+  min_leads: 50
+  z_limit: 2.0          # flag moves of more than 2 standard errors
+
+quality:
+  max_blank_source_share: 0.02
+  max_unknown_source_share: 0.10
+  max_blank_segment_share: 0.02
+  max_zero_declared_revenue_share: 0.50
