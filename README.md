@@ -8,13 +8,21 @@ a Brazilian online marketplace.
 
 ### [▶ Try it live](https://harshpaswanpro.github.io/lead-to-revenue-monitor/)
 
-[![The interactive page: dots regroup, the alarm goes off, the biggest seller is popped](assets/dots.gif)](https://harshpaswanpro.github.io/lead-to-revenue-monitor/)
+[![An observatory at night, under 5,998 stars](assets/sky.jpg)](https://harshpaswanpro.github.io/lead-to-revenue-monitor/)
+
+The page is a mountain observatory at night, in 3D. **Every star is one real lead**, and the gold ones became customers.
+
+- **Take the night watch.** Six real weeks pass over the open dome. Ring the bell when a week is too low or too high to
+  be luck, then see whether the test agrees.
+- **Walk outside** and regroup the stars by source, month or time to win. Point at one to read its story.
+- **Cover the brightest star** and see how one customer changes the value of a whole source.
+- **Try to fool the bell.** Drag any week up or down in the log book. The page runs the same test as the Python code.
+
+![Inside the dome: one week of leads](assets/watch.jpg)
+![Leads grouped by source](assets/source.jpg)
+![One seller brings 17.5% of the revenue](assets/star.jpg)
 
 The page is one file, [`docs/index.html`](docs/index.html), so it also works offline.
-
-- **Every lead is a dot.** Regroup them by source, month or time to win, and point at one to read its story.
-- **Try to set off the alarm.** Drag any week up or down. The page runs the same test as the Python code.
-- **Pop the biggest seller** and see how one customer changes the value of a whole source.
 
 ## What it found
 
@@ -66,7 +74,7 @@ flowchart LR
 | 11 data checks | [`quality.py`](src/leadfunnel/quality.py) |
 | Alerts, 95% ranges, what drove a change | [`analysis.py`](src/leadfunnel/analysis.py) |
 | Excel report with live formulas | [`workbook.py`](src/leadfunnel/workbook.py), [open the file](results/lead_funnel_report.xlsx) |
-| Interactive page | [`site.py`](src/leadfunnel/site.py), [`leads_template.html`](src/leadfunnel/leads_template.html) |
+| Interactive 3D page (three.js) | [`web/`](web) builds [`leads_template.html`](src/leadfunnel/leads_template.html), then [`site.py`](src/leadfunnel/site.py) adds the data |
 | Streamlit dashboard | [`app.py`](app.py) |
 
 Each run also writes `run_manifest.json`, with a fingerprint (SHA-256) of every input file and the result of every
@@ -97,6 +105,7 @@ leadfunnel run             # writes everything in results/ and docs/index.html
 leadfunnel backtest        # the alert test above
 streamlit run app.py       # dashboard
 pytest                     # 27 tests
+npm install && npm run build   # only after changing web/, then run leadfunnel again
 ```
 
 `leadfunnel run --fail-on-alert` exits with code 2 when a week is flagged low, so a scheduler can notify someone. The
