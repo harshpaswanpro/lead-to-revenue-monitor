@@ -128,3 +128,5 @@ To use another CRM export, rename its columns to match `EXPECTED` in `pipeline.p
 ## Credit
 
 Data by Olist, CC BY-NC-SA 4.0: see [`data/README.md`](data/README.md). Code under the MIT licence.
+
+**[See all my projects](https://harshpaswanpro.github.io/)** in one room.
