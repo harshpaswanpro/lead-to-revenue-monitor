@@ -1,5 +1,7 @@
 # Lead-to-Revenue Funnel Monitor
 
+> **Why did fewer leads become customers?** Conversion fell from 12.6% to 8.4% in a month, and the mix of leads explains almost none of it.
+
 Follows every marketing lead from first contact to deal, first sale and revenue. It checks the CRM data, flags weeks
 when conversion drops, and shows which sources caused the change.
 
